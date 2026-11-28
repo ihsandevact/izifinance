@@ -39,12 +39,12 @@ Perintah verifikasi yang dipakai (dibuat di T1):
 **Description:** Edge Function `parse-expense` menerima teks bebas dan mengembalikan daftar transaksi terstruktur (nominal, deskripsi, kategori, dompet, tanggal, jenis) lewat tool use Claude Haiku. Dibuat juga skrip eval dengan pesan contoh berbahasa Indonesia sehari-hari, untuk mengukur akurasi dan biaya sebelum membangun UI.
 
 **Acceptance criteria:**
-- [ ] Fixture minimal 60 pesan dengan jawaban benar, termasuk: "goceng", "ceban", "50rb", "1,5jt", beberapa transaksi dalam satu pesan, menyebut dompet ("gopay", "tunai"), tanggal relatif ("kemarin"), dan pesan yang bukan transaksi
-- [ ] Output divalidasi dengan skema; output yang tidak valid ditolak, bukan disimpan
-- [ ] Eval mencetak akurasi nominal, akurasi kategori, dan rata-rata token per pesan
+- [x] Fixture minimal 60 pesan dengan jawaban benar, termasuk: "goceng", "ceban", "50rb", "1,5jt", beberapa transaksi dalam satu pesan, menyebut dompet ("gopay", "tunai"), tanggal relatif ("kemarin"), dan pesan yang bukan transaksi (65 pesan, masih buatan; tambah pesan asli nanti)
+- [x] Output divalidasi dengan skema; output yang tidak valid ditolak, bukan disimpan
+- [x] Eval mencetak akurasi nominal, akurasi kategori, dan rata-rata token per pesan (belum dijalankan: menunggu API key)
 
 **Verification:**
-- [ ] `deno test supabase/functions/parse-expense` lulus (validasi skema, normalisasi angka)
+- [x] `deno test supabase/functions/parse-expense` lulus (validasi skema, normalisasi angka)
 - [ ] Eval: akurasi nominal ≥ 95%, kategori ≥ 85%
 - [ ] Manual: panggil function lokal dengan `curl` dan lihat hasilnya
 

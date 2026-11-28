@@ -2,6 +2,7 @@
   "name": "izifinance",
   "private": true,
   "devDependencies": {
+    "deno": "^2.9.6",
     "supabase": "^3.4.0"
   }
 }
